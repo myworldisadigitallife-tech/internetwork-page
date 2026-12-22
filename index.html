@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta name="google-site-verification" content="G5TJMwLGpDQ_mSn-7DfXbjl7eAbGWgifTg2y2JhiZoc" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="Internetwork IT Research & Development" />
+<meta property="og:description" content="Information technology research, prototyping, and software engineering." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://internetworkinformationtechnologyconsultancy.online" />
+
+<title>Internetwork IT Research & Development</title>
+
+<meta name="description" content="Information technology research and development: technical research, prototypes, software systems, and engineering." />
+
+<meta name="keywords" content="information technology research, software research and development, IT prototyping, systems engineering, Internetwork" />
+
+<meta name="author" content="Internetwork Information Technology Consultancy" />
+
+<meta name="robots" content="index, follow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <style>
+        :root {
+            --ink: #17201d;
+            --muted: #59645f;
+            --line: rgba(23, 32, 29, 0.14);
+            --primary: #c8ed45;
+            --primary-dark: #26330d;
+            --accent: #267c69;
+            --title-gradient: linear-gradient(135deg, #17201d 0%, #267c69 100%);
+            --brand-gradient: linear-gradient(135deg, #c8ed45 0%, #b3d934 100%);
+            --warm-gradient: linear-gradient(135deg, #f1f3eb 0%, #e8eee8 100%);
+            --shadow-sm: 0 10px 24px rgba(23, 32, 29, 0.08);
+            --shadow-lg: 0 24px 60px rgba(23, 32, 29, 0.13);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Archivo', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background: #f7f8f3;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Archivo', sans-serif;
+            letter-spacing: 0;
+            color: var(--ink);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--brand-gradient);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 14px 32px rgba(5, 150, 105, 0.28);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo:hover .logo-icon {
+            transform: translateY(-2px) rotate(-3deg);
+            box-shadow: 0 18px 38px rgba(37, 99, 235, 0.24);
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: var(--title-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            position: relative;
+            color: #334155;
+            text-decoration: none;
+            font-size: 0.93rem;
+            font-weight: 600;
+            transition: color 0.25s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -0.35rem;
+            height: 2px;
+            background: var(--brand-gradient);
+            border-radius: 999px;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        nav a:hover {
+            color: var(--ink);
+        }
+
+        nav a:hover::after {
+            transform: scaleX(1);
+        }
+
+        nav a:focus-visible,
+        .btn:focus-visible {
+            outline: 3px solid rgba(14, 165, 233, 0.36);
+            outline-offset: 4px;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            background: var(--brand-gradient);
+            color: var(--ink);
+            border: none;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 700;
+            box-shadow: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 34px rgba(37, 99, 235, 0.26);
+            filter: saturate(1.08);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-lg {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-dark);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.15);
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 78vh;
+            display: flex;
+            align-items: center;
+            padding: 7rem 1rem;
+            text-align: center;
+            overflow: hidden;
+            background-image: linear-gradient(135deg, rgba(15, 24, 21, 0.96), rgba(29, 62, 49, 0.9)), repeating-linear-gradient(0deg, transparent 0 39px, rgba(255,255,255,0.07) 40px), repeating-linear-gradient(90deg, transparent 0 39px, rgba(255,255,255,0.07) 40px);
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.36) 100%);
+            pointer-events: none;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .hero h2 {
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            background: linear-gradient(135deg, #ffffff 0%, #d1fae5 42%, #bfdbfe 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            font-size: clamp(2.5rem, 7vw, 5.35rem);
+            line-height: 1.04;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 20px 52px rgba(0, 0, 0, 0.28);
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(1.05rem, 2vw, 1.28rem);
+            margin-bottom: 2rem;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.45rem 0.85rem;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(12px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 34px rgba(15, 23, 42, 0.22);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--warm-gradient);
+            padding: 3rem 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.72);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 1rem;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 52%, #ecfdf5 100%);
+        }
+
+        .pricing {
+            padding: 5rem 1rem;
+            background: linear-gradient(180deg, #ecfdf5 0%, #eff6ff 48%, #ffffff 100%);
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--title-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            margin: 1rem 0;
+        }
+
+        .price-period {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #6b7280;
+        }
+
+        .feature-list-pricing {
+            margin-top: 1rem;
+            list-style: none;
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        .feature-list-pricing li {
+            margin-bottom: 0.45rem;
+            font-weight: 600;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h3 {
+            display: inline-block;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            line-height: 1.12;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--title-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .section-header p {
+            font-size: 1.12rem;
+            color: var(--muted);
+            max-width: 32rem;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--line);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--brand-gradient);
+            opacity: 0;
+            transition: opacity 0.28s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(5, 150, 105, 0.28);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #d1fae5 0%, #dbeafe 100%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.06) rotate(-3deg);
+            box-shadow: 0 14px 30px rgba(5, 150, 105, 0.18);
+        }
+
+        .card-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: #059669;
+        }
+
+        .card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #102033;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        .service-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card p {
+            margin-bottom: 1.25rem;
+        }
+
+        .btn-interest {
+            align-self: flex-start;
+            margin-top: auto;
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            padding: 5rem 1rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about h3 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            line-height: 1.12;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: var(--title-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .about p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .about img {
+            transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+        }
+
+        .about img:hover {
+            transform: translateY(-4px);
+            filter: saturate(1.08) contrast(1.03);
+            box-shadow: 0 22px 48px rgba(15, 23, 42, 0.16) !important;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .feature-bullet {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #dcfce7, #dbeafe);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-bullet-inner {
+            width: 8px;
+            height: 8px;
+            background: var(--brand-gradient);
+            border-radius: 50%;
+        }
+
+        .approach-card {
+            background: var(--warm-gradient);
+            border: 1px solid rgba(5, 150, 105, 0.12);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .approach-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .approach-step {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .approach-step:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--brand-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 10px 22px rgba(5, 150, 105, 0.22);
+        }
+
+        .step-content h5 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-content p {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 1rem;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 56rem;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            text-align: center;
+        }
+
+        .contact-card p {
+            overflow-wrap: anywhere;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #d1fae5 0%, #dbeafe 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .contact-card h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p {
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+            gap: 1.5rem;
+            align-items: flex-start;
+            max-width: 72rem;
+            margin: 0 auto;
+        }
+
+        .contact-layout .contact-grid {
+            grid-template-columns: 1fr;
+            max-width: none;
+            margin: 0;
+        }
+
+        .inquiry-form h4 {
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .inquiry-form > p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .inquiry-form.is-targeted {
+            border-color: rgba(14, 165, 233, 0.45);
+            box-shadow: 0 24px 60px rgba(14, 165, 233, 0.18);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .field-full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            color: #334155;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            border: 1px solid rgba(15, 23, 42, 0.13);
+            border-radius: 0.5rem;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--ink);
+            font: inherit;
+            padding: 0.78rem 0.9rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .form-trap {
+            position: absolute;
+            left: -10000px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: rgba(14, 165, 233, 0.7);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.13);
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.25rem;
+        }
+
+        .form-status {
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .form-status.success {
+            color: #047857;
+        }
+
+        .form-status.error {
+            color: #b91c1c;
+        }
+
+        .btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.68;
+            transform: none;
+            filter: saturate(0.7);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0f172a 0%, #102033 52%, #053b35 100%);
+            color: white;
+            padding: 3rem 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.2s ease, padding-left 0.2s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            padding-left: 0.18rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--brand-gradient);
+            border-radius: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(148, 163, 184, 0.28);
+            margin: 2rem 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero h2 {
+                font-size: clamp(3.75rem, 6vw, 5.35rem);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem 1rem;
+            }
+            nav a {
+                font-size: 0.82rem;
+            }
+            .hero h2 {
+                font-size: clamp(2.35rem, 11vw, 3rem);
+            }
+            .contact-layout,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Internetwork</h1>
+                        <p>IT Research &amp; Development</p>
+                    </div>
+                </div>
+                <nav>
+                    <a href="#services">Capabilities</a>
+                    <a href="#scope">Scope</a>
+                    <a href="#method">Method</a>
+                    <a href="#contact">Contact</a>
+                    <a class="btn" href="#contact">Submit a brief</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="badge">Information technology / research &amp; development</span>
+            <h2>Research. Prototype. Engineer.</h2>
+            <p>We investigate technical problems, test possible solutions, and build software systems that meet defined requirements.</p>
+            <div class="button-group">
+                <a href="#contact" class="btn btn-lg">Submit a project brief</a>
+                <a href="#services" class="btn btn-lg btn-outline">View capabilities</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">01</div><div class="stat-label">Research</div></div>
+                <div class="stat-item"><div class="stat-value">02</div><div class="stat-label">Prototyping</div></div>
+                <div class="stat-item"><div class="stat-value">03</div><div class="stat-label">Engineering</div></div>
+                <div class="stat-item"><div class="stat-value">04</div><div class="stat-label">Evaluation</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h3>Capabilities</h3>
+                <p>Defined technical work. Testable outputs.</p>
+            </div>
+            <div class="services-grid">
+                <div class="card service-card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
+                    <h4>Technical Research</h4>
+                    <p>Requirements analysis, feasibility studies, technology evaluation, and benchmark design.</p>
+                    <button type="button" class="btn btn-interest" data-service="Technical research">Select</button>
+                </div>
+                <div class="card service-card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M7 8h10M7 12h10M7 16h6"></path></svg></div>
+                    <h4>Prototype Development</h4>
+                    <p>Proofs of concept, test applications, APIs, data pipelines, and system integrations.</p>
+                    <button type="button" class="btn btn-interest" data-service="Prototype development">Select</button>
+                </div>
+                <div class="card service-card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></div>
+                    <h4>Software Engineering</h4>
+                    <p>Application design, implementation, testing, documentation, and system modernization.</p>
+                    <button type="button" class="btn btn-interest" data-service="Software engineering">Select</button>
+                </div>
+                <div class="card service-card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
+                    <h4>Data &amp; AI Systems</h4>
+                    <p>Data processing, model evaluation, automation, and AI system integration.</p>
+                    <button type="button" class="btn btn-interest" data-service="Data and AI systems">Select</button>
+                </div>
+                <div class="card service-card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg></div>
+                    <h4>Systems Evaluation</h4>
+                    <p>Performance, reliability, interoperability, and security testing against agreed criteria.</p>
+                    <button type="button" class="btn btn-interest" data-service="Systems evaluation">Select</button>
+                </div>
+                <div class="card service-card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                    <h4>Infrastructure Research</h4>
+                    <p>Architecture and network assessments for capacity, resilience, and operational needs.</p>
+                    <button type="button" class="btn btn-interest" data-service="Infrastructure research">Select</button>
+                </div>
+                <div class="card service-card">
+                    <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+                    <h4>Technical Documentation</h4>
+                    <p>System specifications, test results, deployment notes, and maintenance guidance.</p>
+                    <button type="button" class="btn btn-interest" data-service="Technical documentation">Select</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="scope" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h3>Project scope</h3>
+                <p>Each engagement starts with a written problem, scope, and acceptance criteria.</p>
+            </div>
+            <div class="services-grid">
+                <div class="card">
+                    <h4>Research</h4>
+                    <p>Establish the problem, constraints, options, and test plan.</p>
+                    <ul class="feature-list-pricing">
+                        <li>Problem statement</li>
+                        <li>Technical assessment</li>
+                        <li>Documented findings</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Prototype</h4>
+                    <p>Build a limited implementation to test feasibility and key assumptions.</p>
+                    <ul class="feature-list-pricing">
+                        <li>Working proof of concept</li>
+                        <li>Test results</li>
+                        <li>Known limitations</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Engineering</h4>
+                    <p>Develop and verify the agreed system or improvement.</p>
+                    <ul class="feature-list-pricing">
+                        <li>Source code and tests</li>
+                        <li>Deployment documentation</li>
+                        <li>Handover against criteria</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="method" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <h3>How we work</h3>
+                    <p>We agree on the problem, constraints, deliverables, and acceptance tests before implementation.</p>
+                    <p>Work is reviewed against those tests. Findings, limitations, and next steps are documented.</p>
+                    <ul class="feature-list">
+                        <li class="feature-item"><div class="feature-bullet"><div class="feature-bullet-inner"></div></div><span>Written scope and milestones</span></li>
+                        <li class="feature-item"><div class="feature-bullet"><div class="feature-bullet-inner"></div></div><span>Testable technical requirements</span></li>
+                        <li class="feature-item"><div class="feature-bullet"><div class="feature-bullet-inner"></div></div><span>Regular progress reviews</span></li>
+                        <li class="feature-item"><div class="feature-bullet"><div class="feature-bullet-inner"></div></div><span>Documented handover</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="approach-card">
+                        <h4>Delivery sequence</h4>
+                        <div class="approach-step"><div class="step-number">1</div><div class="step-content"><h5>Define</h5><p>Record the problem, constraints, and success criteria.</p></div></div>
+                        <div class="approach-step"><div class="step-number">2</div><div class="step-content"><h5>Investigate</h5><p>Compare options and test technical assumptions.</p></div></div>
+                        <div class="approach-step"><div class="step-number">3</div><div class="step-content"><h5>Build</h5><p>Implement the agreed prototype or system.</p></div></div>
+                        <div class="approach-step"><div class="step-number">4</div><div class="step-content"><h5>Verify</h5><p>Test results and hand over documented outputs.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h3>Submit a project brief</h3>
+                <p>Describe the technical problem and the result you need.</p>
+            </div>
+            <div class="contact-layout">
+                <div class="contact-grid">
+                    <div class="card contact-card">
+                        <div class="contact-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#267c69" stroke-width="2"><path d="M4 5h16v14H4z"></path><path d="M8 9h8M8 13h5"></path></svg></div>
+                        <h4>What to send</h4><p>Your problem, system context, constraints, and target outcome.</p>
+                    </div>
+                    <div class="card contact-card">
+                        <div class="contact-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#267c69" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg></div>
+                        <h4>Submission handling</h4><p>Saved to the project activity feed. This form does not send email.</p>
+                    </div>
+                    <div class="card contact-card">
+                        <div class="contact-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#267c69" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
+                        <h4>Response</h4><p>Submissions are stored for review. No automatic reply is sent.</p>
+                    </div>
+                </div>
+
+                <form id="inquiry-form" class="card inquiry-form" method="post" action="/api/contact">
+                    <h4>Technical inquiry</h4>
+                    <p>Required fields are marked by the browser.</p>
+                    <div class="form-trap" aria-hidden="true">
+                        <label for="website">Leave this field empty</label>
+                        <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="name">Name</label>
+                            <input type="text" name="name" id="name" autocomplete="name" maxlength="120" required>
+                        </div>
+                        <div class="field">
+                            <label for="email">Email for identification</label>
+                            <input type="email" name="email" id="email" autocomplete="email" maxlength="254" required>
+                        </div>
+                        <div class="field">
+                            <label for="organization">Organization</label>
+                            <input type="text" name="organization" id="organization" autocomplete="organization" maxlength="160">
+                        </div>
+                        <div class="field">
+                            <label for="research_area">Work type</label>
+                            <select name="research_area" id="research_area" required>
+                                <option value="">Select a work type</option>
+                                <option value="Technical research">Technical research</option>
+                                <option value="Prototype development">Prototype development</option>
+                                <option value="Software engineering">Software engineering</option>
+                                <option value="Data and AI systems">Data and AI systems</option>
+                                <option value="Systems evaluation">Systems evaluation</option>
+                                <option value="Infrastructure research">Infrastructure research</option>
+                                <option value="Technical documentation">Technical documentation</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="field field-full">
+                            <label for="message">Problem and expected result</label>
+                            <textarea name="message" id="message" maxlength="5000" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="button" class="btn btn-lg">Submit inquiry</button>
+                        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
+                        <span style="font-weight: 700;">Internetwork</span>
+                    </div>
+                    <p class="footer-text">Information technology research, prototyping, and engineering.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Capabilities</h4>
+                    <ul>
+                        <li><a href="#services">Technical research</a></li>
+                        <li><a href="#services">Prototype development</a></li>
+                        <li><a href="#services">Software engineering</a></li>
+                        <li><a href="#services">Systems evaluation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#scope">Project scope</a></li>
+                        <li><a href="#method">Working method</a></li>
+                        <li><a href="#contact">Submit a brief</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <p>© 2026 Internetwork Information Technology Consultancy.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('inquiry-form');
+            const submitButton = document.getElementById('button');
+            const status = document.getElementById('form-status');
+            if (!form || !submitButton || !status) {
+                return;
+            }
+
+            const interestButtons = document.querySelectorAll('.btn-interest[data-service]');
+            const setStatus = (message, type = '') => {
+                status.textContent = message;
+                status.className = type ? `form-status ${type}` : 'form-status';
+            };
+
+            interestButtons.forEach((button) => {
+                button.addEventListener('click', () => {
+                    const serviceName = button.dataset.service;
+                    const workType = form.elements.namedItem('research_area');
+                    if (workType instanceof HTMLSelectElement) {
+                        workType.value = serviceName;
+                    }
+                    form.classList.add('is-targeted');
+                    setStatus(`Selected ${serviceName}. Complete the form to submit a brief.`);
+                    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    window.setTimeout(() => {
+                        form.elements.namedItem('name')?.focus({ preventScroll: true });
+                        form.classList.remove('is-targeted');
+                    }, 650);
+                });
+            });
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const originalLabel = submitButton.textContent;
+                submitButton.disabled = true;
+                submitButton.textContent = 'Submitting...';
+                setStatus('Submitting request...');
+
+                try {
+                    const response = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+                    });
+                    const result = await response.json().catch(() => null);
+                    if (!response.ok || !result?.ok) {
+                        const retryMessage = result?.retry_after
+                            ? ` Retry after ${result.retry_after} seconds.`
+                            : '';
+                        throw new Error((result?.error || `Submission failed (HTTP ${response.status}).`) + retryMessage);
+                    }
+                    form.reset();
+                    setStatus('Request stored in the activity feed. No email was sent.', 'success');
+                } catch (error) {
+                    setStatus(`Request not submitted. ${error.message || 'Check your connection and try again.'}`, 'error');
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.textContent = originalLabel;
+                }
+            });
+        });
+    </script>
+<!-- Floating WhatsApp Button -->
+<a
+  href="https://wa.me/639488332309?text=Hi%20there%2C%20I%20would%20like%20to%20chat"
+  class="whatsapp-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat on WhatsApp"
+>
+  💬
+</a>
+
+<style>
+  .whatsapp-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 30px;
+    line-height: 60px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  }
+</style>    
+</body>
+</html>

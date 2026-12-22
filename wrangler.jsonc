@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "internetwork-contact-feed",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2025-03-01",
+  "routes": [
+    {
+      "pattern": "internetworkinformationtechnologyconsultancy.online/api/contact*",
+      "zone_name": "internetworkinformationtechnologyconsultancy.online"
+    }
+  ],
+  "vars": {
+    "DEVICE_NOTIFICATION_DEVICE_ID": "internetworkinformationtechnologyconsultancy.online"
+  }
+}
