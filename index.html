@@ -403,6 +403,46 @@
             gap: 1.5rem;
         }
 
+        .project-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 52rem;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-height: 15rem;
+            background: #17201d;
+            border-color: #17201d;
+        }
+
+        .project-card h4 {
+            color: white;
+            font-size: 1.7rem;
+            margin: 0.8rem 0;
+        }
+
+        .project-card p {
+            color: #d3dad5;
+            max-width: 38rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-meta {
+            color: var(--primary);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .project-card .btn {
+            margin-top: auto;
+        }
+
         .card {
             position: relative;
             overflow: hidden;
@@ -925,6 +965,7 @@
                 </div>
                 <nav>
                     <a href="#services">Capabilities</a>
+                    <a href="#projects">Projects</a>
                     <a href="#scope">Scope</a>
                     <a href="#method">Method</a>
                     <a href="#contact">Contact</a>
@@ -1006,6 +1047,23 @@
                     <p>System specifications, test results, deployment notes, and maintenance guidance.</p>
                     <button type="button" class="btn btn-interest" data-service="Technical documentation">Select</button>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h3>Projects</h3>
+                <p>Selected work.</p>
+            </div>
+            <div class="project-grid">
+                <article class="card project-card">
+                    <span class="project-meta">01 / Product development</span>
+                    <h4>MurmurBox</h4>
+                    <p>A portable, wireless, battery-powered Bluetooth speaker. Visit the project site for product information.</p>
+                    <a class="btn" href="https://murmurbox.online/" target="_blank" rel="noopener noreferrer">View project</a>
+                </article>
             </div>
         </div>
     </section>
@@ -1169,6 +1227,7 @@
                 <div class="footer-section">
                     <h4>Company</h4>
                     <ul>
+                        <li><a href="#projects">Projects</a></li>
                         <li><a href="#scope">Project scope</a></li>
                         <li><a href="#method">Working method</a></li>
                         <li><a href="#contact">Submit a brief</a></li>
