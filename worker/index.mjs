@@ -131,10 +131,12 @@ export default {
 
       if (response.status !== 201) {
         const retryAfter = response.headers.get("Retry-After");
+        const upstreamError = await response.json().catch(() => null);
+        const errorDetail = cleanText(upstreamError?.error, 240);
         return jsonResponse(
           {
             ok: false,
-            error: `Activity feed rejected the submission (HTTP ${response.status}).`,
+            error: `Activity feed rejected the submission (HTTP ${response.status}).${errorDetail ? ` ${errorDetail}` : ""}`,
             ...(response.status === 429 && retryAfter ? { retry_after: retryAfter } : {})
           },
           response.status === 429 ? 429 : 502,

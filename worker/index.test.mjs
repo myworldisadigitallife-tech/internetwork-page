@@ -112,3 +112,22 @@ test("reports an upstream feed rejection instead of claiming success", async () 
     globalThis.fetch = originalFetch;
   }
 });
+
+test("includes a bounded upstream validation message in the rejection", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json(
+    { error: "The capture payload is invalid." },
+    { status: 400 }
+  );
+
+  try {
+    const response = await worker.fetch(makeRequest(validForm), credentials);
+    assert.equal(response.status, 502);
+    assert.deepEqual(await response.json(), {
+      ok: false,
+      error: "Activity feed rejected the submission (HTTP 400). The capture payload is invalid."
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
