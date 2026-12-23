@@ -7,6 +7,7 @@ The static page posts inquiries to `/api/contact`. The Cloudflare Worker validat
 The stable device ID is configured in `wrangler.jsonc`. Add the device secret as a Cloudflare Worker secret; do not put it in this repository or in browser code:
 
 ```sh
+npx wrangler login
 openssl rand -hex 32
 npx wrangler secret put DEVICE_NOTIFICATION_DEVICE_SECRET
 npx wrangler deploy
