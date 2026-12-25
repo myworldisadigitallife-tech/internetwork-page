@@ -109,6 +109,13 @@ export default {
       return jsonResponse({ ok: false, error: "The activity feed is not configured." }, 503);
     }
 
+    if (env.DEVICE_NOTIFICATION_DEVICE_SECRET.length < 32) {
+      return jsonResponse(
+        { ok: false, error: "The activity feed device secret must be at least 32 characters." },
+        503
+      );
+    }
+
     try {
       const response = await fetch(FEED_URL, {
         method: "POST",

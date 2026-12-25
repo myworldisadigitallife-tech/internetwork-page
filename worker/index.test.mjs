@@ -4,7 +4,7 @@ import worker from "./index.mjs";
 
 const credentials = {
   DEVICE_NOTIFICATION_DEVICE_ID: "internetworkinformationtechnologyconsultancy.online",
-  DEVICE_NOTIFICATION_DEVICE_SECRET: "test-secret"
+  DEVICE_NOTIFICATION_DEVICE_SECRET: "test-secret-test-secret-test-secret"
 };
 const validForm = {
   name: "Test User",
@@ -79,6 +79,16 @@ test("rejects unknown paths and requests without the device secret", async () =>
     DEVICE_NOTIFICATION_DEVICE_ID: credentials.DEVICE_NOTIFICATION_DEVICE_ID
   });
   assert.equal(unconfigured.status, 503);
+
+  const shortSecret = await worker.fetch(makeRequest(validForm), {
+    ...credentials,
+    DEVICE_NOTIFICATION_DEVICE_SECRET: "short-secret"
+  });
+  assert.equal(shortSecret.status, 503);
+  assert.deepEqual(await shortSecret.json(), {
+    ok: false,
+    error: "The activity feed device secret must be at least 32 characters."
+  });
 });
 
 test("rejects invalid email and oversized payloads", async () => {

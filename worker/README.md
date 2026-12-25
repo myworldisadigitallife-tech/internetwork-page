@@ -13,7 +13,7 @@ npx wrangler secret put DEVICE_NOTIFICATION_DEVICE_SECRET
 npx wrangler deploy
 ```
 
-Wrangler prompts for the secret. Use the secret created for the device ID `internetworkinformationtechnologyconsultancy.online`. The first accepted form submission creates the device profile if needed.
+Paste the complete output of `openssl rand -hex 32` into Wrangler's secret prompt. It is a 64-character secret, exceeding the activity feed's 32-character minimum for first-time device secrets. Do not commit it or put it in `wrangler.jsonc`. Use this secret for the device ID `internetworkinformationtechnologyconsultancy.online`.
 
 The Worker route is `internetworkinformationtechnologyconsultancy.online/api/contact*`. It forwards validated JSON to `https://paratara.com/device/api/captures/`. A successful form submission is stored in the `Website contact form` activity feed; it is not emailed. If the feed API returns `429`, the Worker passes that response and its `Retry-After` value back to the form.
 
